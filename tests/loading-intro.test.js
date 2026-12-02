@@ -40,4 +40,7 @@ const html=read("unit.html");
 assert.match(html,/transition: opacity \.5s ease/);assert.match(html,/#titleOverlay\s*\{[^}]*pointer-events: none;[^}]*transition: opacity \.5s ease/s);
 assert.match(html,/id="loadingTitle" class="unit-intro-title"/);assert.match(html,/id="introTitle" class="unit-intro-title"/);
 assert.match(read("css/classroom-corner-controls.css"),/--header-height: 0px/);
+assert.match(html,/\.unit-intro-title\s*\{[^}]*background: rgba\(255, 255, 255, \.75\)/s,"shared translucent title band");
+assert.match(html,/#loadingScreen \+ #titleOverlay \.unit-intro-title \{ visibility: hidden; \}/,"avoid doubled band opacity during loading");
+assert.match(html,/html\[data-theme="dark"\] \.unit-intro-title\s*\{[^}]*background: rgba\(34, 40, 49, \.82\)/s,"Lights Off band uses matching palette");
 console.log("LD-unit and TL-unit: independent load, hold, fade and error checks passed.");

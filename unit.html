@@ -44,11 +44,17 @@
       gap: 16px;
       color: #263238;
       font-family: Arial, sans-serif;
-      width: min(92vw, 1100px);
+      width: 100%;
       text-align: center;
     }
     .unit-intro-title {
       margin: 0;
+      box-sizing: border-box;
+      width: calc(100% - 2 * clamp(58px, 7.32vw, 96px));
+      padding: clamp(20px, 5vh, 48px) 16px;
+      background: rgba(255, 255, 255, .75);
+      border-block: 1px solid rgba(0, 0, 0, .10);
+      box-shadow: 0 7px 12px rgba(0, 0, 0, .20), 0 -1px 4px rgba(0, 0, 0, .08);
       font-family: "HandwritingWeCan", Arial, sans-serif;
       font-size: clamp(38px, 7vw, 100px);
       line-height: 1.2;
@@ -59,9 +65,20 @@
       -webkit-text-stroke: 3px var(--page, #f8fbfa);
       paint-order: stroke fill;
     }
+    /* When LD-unit is present, draw only its band. TL-unit still runs its
+       own fade timer and takes over instantly at the same position on load. */
+    #loadingScreen + #titleOverlay .unit-intro-title { visibility: hidden; }
+    html[data-theme="dark"] .unit-intro-title {
+      background: rgba(34, 40, 49, .82);
+      border-block-color: rgba(255, 255, 255, .13);
+      box-shadow: 0 7px 12px rgba(0, 0, 0, .36);
+    }
+    @media (max-width: 480px) {
+      .unit-intro-title { width: calc(100% - 24px); padding-inline: 10px; }
+    }
     #loadingLabel {
       position: absolute;
-      top: calc(50% + 112px);
+      bottom: max(12px, 5vh);
       left: 0;
       right: 0;
       text-align: center;
@@ -116,10 +133,10 @@
       .loading-cog { animation-duration: 6s; }
     }
   </style>
-  <link rel="stylesheet" href="css/classroom.css?v=20261125-alte-v81.1">
-  <script src="js/loading-intro.js?v=20261125-alte-v81.1" defer></script>
-  <script src="js/unit-loader.js?v=20261125-alte-v81.1" defer></script>
-  <script src="js/theme.js?v=20261125-alte-v81.1"></script>
+  <link rel="stylesheet" href="css/classroom.css?v=20261202-alte-v81.2">
+  <script src="js/loading-intro.js?v=20261202-alte-v81.2" defer></script>
+  <script src="js/unit-loader.js?v=20261202-alte-v81.2" defer></script>
+  <script src="js/theme.js?v=20261202-alte-v81.2"></script>
 </head>
 <body>
   <div id="loadingScreen" role="status" aria-live="polite" aria-label="Loading">
