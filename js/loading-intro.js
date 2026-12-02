@@ -1,10 +1,35 @@
 /* LD-unit: actual loading. TL-unit: independent introductory overlay. */
 (function (global) {
   "use strict";
+  function titleParts(config) {
+    const number = config.bookId === "categories" || !config.unitNumber
+      ? "" : "Unit " + config.unitNumber;
+    const phrase = String(config.unitTitle || "").trim() || (number ? "" : "ALT-e");
+    return { number, phrase };
+  }
+
   function formatTitle(config) {
-    const title = String(config.unitTitle || "").trim();
-    return config.bookId === "categories" || !config.unitNumber
-      ? title || "ALT-e" : ["Unit", config.unitNumber, title].filter(Boolean).join(" ");
+    const { number, phrase } = titleParts(config);
+    return [number, phrase].filter(Boolean).join(" ");
+  }
+
+  function renderTitle(document, element, config) {
+    if (!element) return;
+    const { number, phrase } = titleParts(config);
+    element.replaceChildren();
+    if (number) {
+      const prefix = document.createElement("span");
+      prefix.className = "unit-intro-number";
+      prefix.textContent = number;
+      element.append(prefix);
+      if (phrase) element.append(" ");
+    }
+    if (phrase) {
+      const text = document.createElement("span");
+      text.className = "unit-intro-phrase";
+      text.textContent = phrase;
+      element.append(text);
+    }
   }
 
   function create({ document, setTimer, clearTimer }) {
@@ -16,11 +41,11 @@
     let started = false, loaded = false, failed = false;
     let holdTimer = null, fadeTimer = null;
 
-    function showTitle(value) {
+    function showTitle(config) {
       if (started || failed) return;
       started = true;
-      if (title) title.textContent = value;
-      if (introTitle) introTitle.textContent = value;
+      renderTitle(document, title, config);
+      renderTitle(document, introTitle, config);
       if (!overlay) return;
       overlay.hidden = false;
       holdTimer = setTimer(() => {

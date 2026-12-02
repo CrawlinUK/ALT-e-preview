@@ -65,6 +65,18 @@
       -webkit-text-stroke: 3px var(--page, #f8fbfa);
       paint-order: stroke fill;
     }
+    /* Keep the unit number and lesson title together as separate text groups.
+       When space runs out, break between the groups first. */
+    .unit-intro-number {
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .unit-intro-phrase {
+      display: inline-block;
+      max-width: 100%;
+      text-wrap: balance;
+      vertical-align: top;
+    }
     /* When LD-unit is present, draw only its band. TL-unit still runs its
        own fade timer and takes over instantly at the same position on load. */
     #loadingScreen + #titleOverlay .unit-intro-title { visibility: hidden; }
@@ -133,10 +145,10 @@
       .loading-cog { animation-duration: 6s; }
     }
   </style>
-  <link rel="stylesheet" href="css/classroom.css?v=20261202-alte-v81.2">
-  <script src="js/loading-intro.js?v=20261202-alte-v81.2" defer></script>
-  <script src="js/unit-loader.js?v=20261202-alte-v81.2" defer></script>
-  <script src="js/theme.js?v=20261202-alte-v81.2"></script>
+  <link rel="stylesheet" href="css/classroom.css?v=20261202-alte-v81.3">
+  <script src="js/loading-intro.js?v=20261202-alte-v81.3" defer></script>
+  <script src="js/unit-loader.js?v=20261202-alte-v81.3" defer></script>
+  <script src="js/theme.js?v=20261202-alte-v81.3"></script>
 </head>
 <body>
   <div id="loadingScreen" role="status" aria-live="polite" aria-label="Loading">

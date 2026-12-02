@@ -6,7 +6,7 @@
     ? new URL(document.currentScript.src)
     : new URL("js/unit-loader.js", location.href);
   const projectRoot = new URL("../", current);
-  const ASSET_VERSION = "20261202-alte-v81.2";
+  const ASSET_VERSION = "20261202-alte-v81.3";
 
   const params = new URLSearchParams(location.search);
   const requestedBook = (params.get("book") || "book1").toLowerCase();
@@ -191,7 +191,7 @@
 
       const config = window.ALTE_UNIT_CONFIG;
       if (!config) throw new Error("Unit configuration was not loaded");
-      intro.showTitle(window.ALTE_LOADING_INTRO.formatTitle(config));
+      intro.showTitle(config);
       // Declarative units name their categories and grammar; the factory builds cards.
       // Existing units with an explicit cards array continue unchanged.
       if (config && !Array.isArray(config.cards) && Array.isArray(config.categories)) {
