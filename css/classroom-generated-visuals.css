@@ -42,6 +42,13 @@ html.shared-unit-template[data-unit="6"] .card-picture.text-visual {
   box-sizing: border-box;
 }
 
+/* Uppercase has no lowercase descender zone. Use the extra space to
+   enlarge the glyphs and move their shared baseline down toward centre. */
+html.shared-unit-template[data-unit="6"] .picture-frame.alphabet-uppercase .card-picture.text-visual {
+  line-height: .86;
+  padding: .24em .04em 0;
+}
+
 html.shared-unit-template[data-unit="6"] .game-picture.text-visual {
   font-size: clamp(38px, 6.2vw, 96px);
   font-weight: 500;

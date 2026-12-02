@@ -43,6 +43,9 @@
       const card = currentCard();
       // Clear the letter-specific size before fitting another kind of card.
       frame.style.removeProperty("--alphabet-font-size");
+      const alphabetLetter = card?.visual?.type === "text" ? card.visual.alphabetLetter : "";
+      const uppercase = /^[A-Z]$/.test(alphabetLetter || "");
+      frame.classList.toggle("alphabet-uppercase", uppercase);
       if (!card || elements.answerArea.hidden || state.gameMode !== "flashcards"
           || state.displayMode === "text") {
         frame.style.removeProperty("width");
@@ -93,11 +96,13 @@
       frame.style.width = Math.floor(width) + "px";
       frame.style.height = Math.floor(width / ratio) + "px";
 
-      if (card.visual?.type === "text" && card.visual.alphabetLetter) {
-        // Picture-only uses 94% of the frame. A 1.2em line box plus .12em
-        // vertical padding fits inside that space at 70% of either dimension.
-        // All glyphs retain the same font size, independent of their shape.
-        const letterSize = Math.floor(Math.min(440, width * .70, width / ratio * .70));
+      if (alphabetLetter) {
+        // Uppercase uses a shorter line box and extra top padding to lower
+        // the common baseline. Lowercase keeps its original descender margin.
+        // The 94% picture-only interior still bounds both sizing rules.
+        const factor = uppercase ? .84 : .70;
+        const maximum = uppercase ? 560 : 440;
+        const letterSize = Math.floor(Math.min(maximum, width * factor, width / ratio * factor));
         frame.style.setProperty("--alphabet-font-size", letterSize + "px");
       }
     }
