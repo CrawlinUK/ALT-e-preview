@@ -41,6 +41,8 @@
       fitFlashcardText();
       const frame = elements.pictureFrame;
       const card = currentCard();
+      // Clear the letter-specific size before fitting another kind of card.
+      frame.style.removeProperty("--alphabet-font-size");
       if (!card || elements.answerArea.hidden || state.gameMode !== "flashcards"
           || state.displayMode === "text") {
         frame.style.removeProperty("width");
@@ -77,6 +79,9 @@
         // Don't leave a previous card's oversized picture in place.
         frame.style.width = "0px";
         frame.style.height = "0px";
+        if (card.visual?.type === "text" && card.visual.alphabetLetter) {
+          frame.style.setProperty("--alphabet-font-size", "0px");
+        }
         return;
       }
 
@@ -87,6 +92,14 @@
       frame.style.aspectRatio = ratioText;
       frame.style.width = Math.floor(width) + "px";
       frame.style.height = Math.floor(width / ratio) + "px";
+
+      if (card.visual?.type === "text" && card.visual.alphabetLetter) {
+        // Picture-only uses 94% of the frame. A 1.2em line box plus .12em
+        // vertical padding fits inside that space at 70% of either dimension.
+        // All glyphs retain the same font size, independent of their shape.
+        const letterSize = Math.floor(Math.min(440, width * .70, width / ratio * .70));
+        frame.style.setProperty("--alphabet-font-size", letterSize + "px");
+      }
     }
 
     let artworkFitScheduled = false;

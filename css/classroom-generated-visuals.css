@@ -33,9 +33,13 @@ html.shared-unit-template[data-unit="3"] .game-picture.text-visual {
    as the Alphabet Board. Keep the single letter large in flashcards and
    readable when all 26 letters are shown in grid games. */
 html.shared-unit-template[data-unit="6"] .card-picture.text-visual {
-  /* Use the larger TV flashcard frame without affecting alphabet grid games. */
-  font-size: clamp(150px, 34vw, 440px);
+  /* Size against the fitted frame, not the viewport width. Keep a uniform
+     size across letters, with space for ascenders and descenders. */
+  font-size: var(--alphabet-font-size, min(440px, 34vw, 50vh));
   font-weight: 500;
+  line-height: 1.2;
+  padding: .06em .04em;
+  box-sizing: border-box;
 }
 
 html.shared-unit-template[data-unit="6"] .game-picture.text-visual {
