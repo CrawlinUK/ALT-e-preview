@@ -128,7 +128,7 @@ assert.match(source("js/shared/presentation.js"), /const cropEdges = \["cropTop"
 const db = context().ALTE_DATA;
 for (const [sheet,ratio] of [
   ["flags","4 / 3"], ["emotions","2 / 3"],
-  ["sports","9 / 8"], ["bodyParts","1 / 2"],
+  ["sports","9 / 8"], ["bodyParts","1 / 1"], ["bodyPartsFull","1 / 1"],
   ["stationery","1 / 1"], ["fruit","1 / 1"]
 ]) {
   assert.equal(db.assets.sheets[sheet].cellAspectRatio,ratio, sheet + " cell proportions");
@@ -139,14 +139,14 @@ for (const side of ["cropTop","cropRight","cropBottom","cropLeft"]) {
   assert.equal(untouchedVisual[side] || 0, 0, "global default " + side);
 }
 
-assert.equal(Object.keys(db.categories).length, 25, "vocabulary category count");
+assert.equal(Object.keys(db.categories).length, 26, "vocabulary category count");
 const visiblePictureCategories = Object.keys(db.categories)
   .filter(id => db.hasCategoryPictures(id));
-assert.equal(visiblePictureCategories.length, 21,
-  "all twenty-one picture categories appear, without a ready flag");
+assert.equal(visiblePictureCategories.length, 22,
+  "all twenty-two picture categories appear, without a ready flag");
 assert.deepEqual(visiblePictureCategories, [
   "worldGreetings", "feelings", "sports", "food", "fruit",
-  "vegetables", "shapes", "animals", "nature", "bodyParts",
+  "vegetables", "shapes", "animals", "nature", "bodyParts", "bodyPartsFull",
   "describingWords", "weather", "clothes", "playActivities",
   "days", "dailyTimes", "clockTimes", "stationery", "schoolPlaces", "dailyRoutine", "jobs"
 ], "all mapped categories appear in database order");
@@ -207,7 +207,7 @@ assert.equal(unfiltered.length, 1,
 
 for (const categoryId of [
   "worldGreetings", "feelings", "sports", "food", "fruit", "vegetables",
-  "shapes", "animals", "nature", "bodyParts", "describingWords", "weather",
+  "shapes", "animals", "nature", "bodyParts", "bodyPartsFull", "describingWords", "weather",
   "clothes", "playActivities", "days", "dailyTimes", "clockTimes", "stationery"
 ]) {
   for (const item of db.getCategory(categoryId).items) {
@@ -383,7 +383,8 @@ for (const [category,id,ratio] of [
   ["worldGreetings","china","4 / 3"],
   ["feelings","happy","2 / 3"],
   ["sports","baseball","9 / 8"],
-  ["bodyParts",db.getCategory("bodyParts").items[0].id,"1 / 2"]
+  ["bodyParts",db.getCategory("bodyParts").items[0].id,"1 / 1"],
+  ["bodyPartsFull","head","1 / 1"]
 ]) {
   assert.equal(db.getWordVisual(category,id)?.aspectRatio,ratio,
     category + " cards inherit canonical aspect ratio");
@@ -395,7 +396,7 @@ assert.equal(unit4.cards.filter(card => card.category === "clockTimes" && card.t
   "Book 2 Unit 4 clocks must remain optional");
 assert.ok(unit4.cards.every(card => card.visual?.position), "Book 2 Unit 4 sprite positions");
 
-console.log("Vocabulary checks passed: 21 mapped picture categories including Jobs and 16 school rooms, partial decks, textbook units and phrase settings.");
+console.log("Vocabulary checks passed: 22 mapped picture categories including Jobs and 16 school rooms, partial decks, textbook units and phrase settings.");
 
 // Compatibility and new navigation checks for the ALT-e naming migration.
 const loaderSource = source("js/unit-loader.js");
@@ -408,3 +409,31 @@ for (const n of [1, 2]) {
   }
 }
 assert.match(source("js/settings.js"), /LEGACY_PREFERENCES_KEY/, "saved teacher preferences remain readable");
+
+// Keep the song deck and the independent expanded body-parts deck separate.
+assert.equal(db.getCategory("bodyParts").label, "Body Parts Basic");
+assert.equal(db.getCategory("bodyPartsFull").label, "Body Parts");
+assert.deepEqual(Array.from(db.getCategory("bodyParts").items, item => item.id), ["head","shoulders","knees","toes","ears","eyes","mouth","nose"]);
+assert.deepEqual(Array.from(db.getCategory("bodyPartsFull").items, item => item.id), ["head","shoulders","arms","hands","fingers","belly","legs","knees","feet","toes","ears","eyes","hair","cheeks","mouth","nose"]);
+assert.equal(db.assets.sheets.bodyParts.grid, "3x3");
+assert.equal(db.assets.sheets.bodyParts.physicalCells, 9);
+assert.equal(db.assets.sheets.bodyPartsFull.grid, "4x4");
+assert.equal(db.assets.sheets.bodyPartsFull.physicalCells, 16);
+for (const [i,id] of ["head","shoulders","knees","toes",null,"ears","eyes","mouth","nose"].entries()) {
+  if (!id) continue;
+  const visual=db.getWordVisual("bodyParts",id);
+  assert.ok(visual.src.endsWith("/images/BodyParts.webp"));
+  assert.equal(visual.size,"300% 300%");
+  assert.equal(visual.position, [0,50,100][i%3]+"% "+[0,50,100][Math.floor(i/3)]+"%");
+}
+for (const [i,id] of ["head","shoulders","arms","hands","fingers","belly","legs","knees","feet","toes","ears","eyes","hair","cheeks","mouth","nose"].entries()) {
+  const visual=db.getWordVisual("bodyPartsFull",id);
+  assert.ok(visual.src.endsWith("/images/bodyparts2.webp"));
+  assert.equal(visual.size,"400% 400%");
+  assert.equal(visual.position, ["0%","33.333%","66.667%","100%"][i%4]+" "+["0%","33.333%","66.667%","100%"][Math.floor(i/4)]);
+  assert.equal(db.getItem("bodyPartsFull",id).defaultIn.length,0);
+}
+for (const book of ["book1","book2"]) for(let n=1;n<=9;n++)
+  assert.ok(!db.getUnitCategoryIds(book,n).includes("bodyPartsFull"),"expanded deck is standalone");
+checkDeck("Body Parts Basic", config("config/categories.js","?category=bodyParts").cards,8,8);
+checkDeck("Body Parts", config("config/categories.js","?category=bodyPartsFull").cards,16,16);

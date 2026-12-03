@@ -275,10 +275,20 @@
     },
 
     bodyParts: {
-      label: "Body parts",
+      label: "Body Parts Basic",
       items: [
         item("head", ["1-9"]), item("shoulders", ["1-9"]), item("knees", ["1-9"]), item("toes", ["1-9"]),
         item("ears", ["1-9"]), item("eyes", ["1-9"]), item("mouth", ["1-9"]), item("nose", ["1-9"])
+      ]
+    },
+
+    bodyPartsFull: {
+      label: "Body Parts",
+      items: [
+        item("head"), item("shoulders"), item("arms"), item("hands"),
+        item("fingers"), item("belly"), item("legs"), item("knees"),
+        item("feet"), item("toes"), item("ears"), item("eyes"),
+        item("hair"), item("cheeks"), item("mouth"), item("nose")
       ]
     },
 
@@ -512,13 +522,24 @@
 
       bodyParts: {
         file: "images/BodyParts.webp",
-        cellAspectRatio: "1 / 2",
-        backgroundSize: "400% 200%",
-        grid: "4x2",
-        physicalCells: 8,
+        cellAspectRatio: "1 / 1",
+        backgroundSize: "300% 300%",
+        grid: "3x3",
+        physicalCells: 9,
         logicalCategories: ["bodyParts"],
         status: "mapped",
-        note: "Row-major order: head, shoulders, knees, toes, ears, eyes, mouth, nose."
+        note: "Eight song cards; centre cell unused. Row-major order assumed from existing vocabulary: head, shoulders, knees, toes, unused, ears, eyes, mouth, nose."
+      },
+
+      bodyPartsFull: {
+        file: "images/bodyparts2.webp",
+        cellAspectRatio: "1 / 1",
+        backgroundSize: "400% 400%",
+        grid: "4x4",
+        physicalCells: 16,
+        logicalCategories: ["bodyPartsFull"],
+        status: "mapped",
+        note: "Row-major order: head, shoulders, arms, hands, fingers, belly, legs, knees, feet, toes, ears, eyes, hair, cheeks, mouth, nose."
       },
 
       animals: {
@@ -750,11 +771,30 @@
 
       bodyParts: {
         head: "0% 0%",
+        shoulders: "50% 0%",
+        knees: "100% 0%",
+        toes: "0% 50%",
+        ears: "100% 50%",
+        eyes: "0% 100%",
+        mouth: "50% 100%",
+        nose: "100% 100%"
+      },
+
+      bodyPartsFull: {
+        head: "0% 0%",
         shoulders: "33.333% 0%",
-        knees: "66.667% 0%",
-        toes: "100% 0%",
-        ears: "0% 100%",
-        eyes: "33.333% 100%",
+        arms: "66.667% 0%",
+        hands: "100% 0%",
+        fingers: "0% 33.333%",
+        belly: "33.333% 33.333%",
+        legs: "66.667% 33.333%",
+        knees: "100% 33.333%",
+        feet: "0% 66.667%",
+        toes: "33.333% 66.667%",
+        ears: "66.667% 66.667%",
+        eyes: "100% 66.667%",
+        hair: "0% 100%",
+        cheeks: "33.333% 100%",
         mouth: "66.667% 100%",
         nose: "100% 100%"
       },
@@ -1049,7 +1089,7 @@
     worldGreetings: "flags", feelings: "emotions",
     sports: "sports", food: "foods", fruit: "fruit",
     vegetables: "vegetables", animals: "animals",
-    bodyParts: "bodyParts", describingWords: "adjectives",
+    bodyParts: "bodyParts", bodyPartsFull: "bodyPartsFull", describingWords: "adjectives",
     days: "days", weather: "weather", clothes: "clothes",
     playActivities: "playActivities", stationery: "stationery",
     dailyTimes: "timeActivities", clockTimes: "clocks",
@@ -1173,7 +1213,7 @@
   }
 
   global.ALTE_DATA = Object.freeze({
-    version: 21,
+    version: 22,
     assetUrl,
     categories: CATEGORIES,
     assets: ASSETS,

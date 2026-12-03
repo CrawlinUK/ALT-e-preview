@@ -49,7 +49,8 @@ Examples:
 - `images/stationary.png` — 12 stationery pictures
 - `images/shapes/` — circle, triangle, square, rectangle, heart, diamond and star SVGs; mapped to the Shapes category
 - `images/Adjectives.png` — 8 describing-word pictures in a 4 × 2 sheet; mapped
-- `images/BodyParts.png` — 8 body-part pictures in a 4 × 2 sheet; mapped
+- `images/BodyParts.webp` — Body Parts Basic, 8 song cards on a 3 × 3 sheet (centre unused); row-major order pending visual confirmation
+- `images/bodyparts2.webp` — Body Parts, 16 cards on a 4 × 4 sheet; standalone only
 - `images/animals.webp` — 17 animal pictures; exact grid/cell order still to verify
 - `images/days.png` — 7 day icons + 1 empty cell in a 4 × 2 sheet; mapped
 - `images/sports_original.png` — reference copy
