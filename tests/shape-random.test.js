@@ -8,7 +8,22 @@ const circle={id:"circle",category:"shapes"},star={id:"star",category:"shapes"};
 const state={deck:[circle,{id:"dog",category:"animals"},star],position:0,gameMode:"flashcards",displayMode:"pictureText",shapeNumberEnabled:true,shapeColourPhraseEnabled:true,shapeCount:1,shapeColours:{circle:"red",star:"blue"}};
 const counts=[1,2,3,4,5],colours=[{id:"red"},{id:"blue"},{id:"green"}],colourName=card=>state.shapeColours[card.id];
 assert.equal(api.canRandomise(state,circle),true);
-for(const [key,value] of [["gameMode","missing"],["displayMode","picture"],["displayMode","text"],["shapeNumberEnabled",false],["shapeColourPhraseEnabled",false]]) {
+for(const displayMode of ["pictureText","picture","text"]) {
+ const sample={...state, displayMode, shapeColours:{...state.shapeColours}};
+ assert.equal(api.canRandomise(sample,circle),true,displayMode);
+ const values=[.99,.7,.99];
+ assert.equal(api.randomise(sample,circle,counts,colours,card=>sample.shapeColours[card.id],()=>values.shift()),true);
+ assert.equal(sample.position,2);
+ assert.equal(sample.shapeCount,4);
+ assert.equal(sample.shapeColours.star,"green");
+ for(const key of ["shapeNumberEnabled","shapeColourPhraseEnabled"]) {
+  sample[key]=false;
+  assert.equal(api.canRandomise(sample,star),false);
+  assert.equal(api.randomise(sample,star,counts,colours,colourName,()=>0),false);
+  sample[key]=true;
+ }
+}
+for(const [key,value] of [["gameMode","missing"],["shapeNumberEnabled",false],["shapeColourPhraseEnabled",false]]) {
  const original=state[key];state[key]=value;
  assert.equal(api.canRandomise(state,circle),false);
  assert.equal(api.randomise(state,circle,counts,colours,colourName,()=>0),false);

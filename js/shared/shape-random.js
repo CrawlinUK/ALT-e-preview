@@ -3,7 +3,7 @@
   "use strict";
   function canRandomise(state, card) {
     return Boolean(card?.category === "shapes" && state.gameMode === "flashcards"
-      && state.displayMode === "pictureText" && state.shapeNumberEnabled && state.shapeColourPhraseEnabled);
+      && state.shapeNumberEnabled && state.shapeColourPhraseEnabled);
   }
   function randomise(state, card, counts, colours, colourName, random = Math.random) {
     if (!canRandomise(state, card)) return false;
