@@ -218,3 +218,24 @@ html.shared-unit-template.shape-practice-mode .settings-preview-picture.shape-pr
 }
 
 
+
+/* Randomise the entire shape phrase, separated from the five manual choices. */
+html.shared-unit-template .shape-practice-tower .shape-random-all {
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+html.shared-unit-template .shape-practice-tower .shape-random-all[hidden] {
+  display: none !important;
+}
+html.shared-unit-template .shape-random-all svg {
+  width: 72%;
+  height: 72%;
+}
+html.shared-unit-template .shape-random-all:focus-visible {
+  outline: 3px solid #2684ff;
+  outline-offset: 2px;
+}

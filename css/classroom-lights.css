@@ -26,3 +26,14 @@ html[data-theme="dark"].shared-unit-template .flash-board-bin-heading,
 html[data-theme="dark"].shared-unit-template .flash-board-text-format label { color:var(--muted); }
 html[data-theme="dark"].shared-unit-template #loadingScreen { background:var(--page); }
 html[data-theme="dark"].shared-unit-template .loading-panel { color:var(--ink); }
+
+/* Lights Off: keep number and dice buttons readable without altering colour swatches. */
+html[data-theme="dark"].shared-unit-template .shape-practice-tower {
+  background: var(--surface);
+  border-color: var(--line);
+}
+html[data-theme="dark"].shared-unit-template .shape-practice-tower :is(.shape-number-choice,.shape-random-all) {
+  background: var(--soft);
+  color: var(--ink);
+  border-color: var(--line);
+}

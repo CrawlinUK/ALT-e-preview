@@ -351,7 +351,21 @@
           });
           return button;
         });
-        elements.shapeNumberTower.replaceChildren(...numberButtons);
+        const randomAll = document.createElement("button");
+        randomAll.type = "button";
+        randomAll.id = "shapeRandomAll";
+        randomAll.className = "shape-random-all";
+        randomAll.hidden = true;
+        randomAll.title = "Random shape, number and colour";
+        randomAll.setAttribute("aria-label", randomAll.title);
+        randomAll.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><g fill="currentColor" stroke="none"><circle cx="7.5" cy="7.5" r="1.5"/><circle cx="16.5" cy="7.5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/></g></svg>';
+        randomAll.addEventListener("click", () => {
+          if (window.ALTE_SHAPE_RANDOM.randomise(state, currentCard(), counts, shapeColourEntries(), shapeColourName)) {
+            flashCards.stopAuto();
+            render();
+          }
+        });
+        elements.shapeNumberTower.replaceChildren(randomAll, ...numberButtons);
 
         const colourButtons = [];
         const randomButton = document.createElement("button");
@@ -398,6 +412,8 @@
         const showTowers = state.gameMode === "flashcards" && isShapePracticeCard(card);
         if (elements.shapeNumberTower) {
           elements.shapeNumberTower.hidden = !showTowers || !state.shapeNumberEnabled;
+          const randomAll = elements.shapeNumberTower.querySelector("#shapeRandomAll");
+          if (randomAll) randomAll.hidden = !showTowers || !window.ALTE_SHAPE_RANDOM.canRandomise(state, card);
           elements.shapeNumberTower.querySelectorAll("[data-shape-count]").forEach((button) => {
             const selected = Number(button.dataset.shapeCount) === state.shapeCount;
             button.classList.toggle("selected", selected);

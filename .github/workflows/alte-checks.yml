@@ -54,6 +54,9 @@ jobs:
       - name: Loading intro checks
         if: ${{ !cancelled() && steps.syntax.outcome == 'success' }}
         run: node tests/loading-intro.test.js
+      - name: Shape randomisation checks
+        if: ${{ !cancelled() && steps.syntax.outcome == 'success' }}
+        run: node tests/shape-random.test.js
       - name: Vocabulary checks
         if: ${{ !cancelled() && steps.syntax.outcome == 'success' }}
         run: node tests/vocabulary-data.test.js
